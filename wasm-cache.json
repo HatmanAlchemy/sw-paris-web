@@ -47,8 +47,8 @@
 },
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.pak",
-"size": 16766651,
-"sha1": "e0e4efa679e3f2a90a1ceb32b3befaec13fb2081",
+"size": 16766705,
+"sha1": "147050452ecf6fbcc7c3a8d78835eb773d27d67b",
 "br": 0,
 "set": "astc"
 },
@@ -68,8 +68,8 @@
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.pak",
-"size": 16766651,
-"sha1": "78731867d1686bd08b8a45ea59a390986841bc61",
+"size": 16766705,
+"sha1": "f598d9dbc69f7027c486d7c413f577ae7334cf6f",
 "br": 0,
 "set": "bc"
 },
