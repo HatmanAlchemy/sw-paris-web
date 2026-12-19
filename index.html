@@ -398,7 +398,7 @@ for (const level of ['log', 'warn', 'error']) {
   // the debug overlay, only with ?debug=1
   if (query.get('debug') === '1') {
     const d = document.createElement('script');
-    d.src = 'wasm-debug.js';
+    d.src = 'wasm-debug.js?v=' + Date.now();
     document.head.appendChild(d);
   }
   // the memory recorder, only with ?memory=1 (wasm-memory.js; inert in a Test or Shipping stage)
