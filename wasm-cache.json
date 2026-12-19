@@ -16,7 +16,6 @@
 "size": 866220,
 "sha1": "97e5793f5eb1656a6754d7e58cedf95238487d2a",
 "br": 0,
-"set": "bc",
 "tier": "deferred"
 },
 {
@@ -48,43 +47,43 @@
 },
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.pak",
-"size": 16766950,
-"sha1": "a5406ef60912b62f48ffa4be13edc910fcd70529",
+"size": 16766702,
+"sha1": "9c00da3d61153a1479ad733ea8cc93295a5cf597",
 "br": 0,
 "set": "astc"
 },
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.ucas",
-"size": 30755120,
-"sha1": "879bd39c32e0b6674d3bc452a548d828d4e41ea6",
+"size": 30755168,
+"sha1": "fb0e4d95b17f5bb534e9ceed565e33dae365f4bd",
 "br": 0,
 "set": "astc"
 },
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.utoc",
 "size": 116600,
-"sha1": "5afb5dbc18c43ab745d81e1a8682373cc9670b38",
+"sha1": "c341120260c6deab859371dd65d4c301b0179d89",
 "br": 0,
 "set": "astc"
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.pak",
 "size": 16766702,
-"sha1": "8d62b96e6e2de03944aaa1a48526a2189d7926ec",
+"sha1": "c660ff0b99ddff9407997805e5b67caeb1daaaba",
 "br": 0,
 "set": "bc"
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.ucas",
-"size": 35780368,
-"sha1": "5dc7bd18a39aa3ab37f727342dc01ef0bbad086d",
+"size": 35780416,
+"sha1": "f8e3830564045ef79b4bb26787fed939c348c389",
 "br": 0,
 "set": "bc"
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.utoc",
 "size": 119060,
-"sha1": "dfe0836526e8f1b4425f511f7921db932e72124f",
+"sha1": "5fb020aafec6aa0a174e24d927499103a5bdb283",
 "br": 0,
 "set": "bc"
 },
@@ -105,7 +104,6 @@
 "size": 5758624,
 "sha1": "56f4ab664f97ed2dfe80926c6bf742ca13b4ddea",
 "br": 0,
-"set": "bc",
 "tier": "deferred"
 },
 {
@@ -113,7 +111,6 @@
 "size": 3823553,
 "sha1": "6a0575825c5c272e7a3c3470889726140f730b26",
 "br": 0,
-"set": "bc",
 "tier": "deferred"
 },
 {
@@ -121,7 +118,6 @@
 "size": 23672,
 "sha1": "bf1d8ae79d515d8f651a13bb0a2ec61cf78b0378",
 "br": 0,
-"set": "bc",
 "tier": "deferred"
 },
 {
@@ -129,7 +125,6 @@
 "size": 11476,
 "sha1": "8563a278ee458764404c9d1643455b83b9d2b91a",
 "br": 0,
-"set": "bc",
 "tier": "deferred"
 }
 ]
