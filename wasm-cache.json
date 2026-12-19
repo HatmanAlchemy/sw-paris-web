@@ -48,42 +48,42 @@
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.pak",
 "size": 16766651,
-"sha1": "bd4e8e465b1c909bde1aa80428fd6b8be2d47e29",
+"sha1": "e0e4efa679e3f2a90a1ceb32b3befaec13fb2081",
 "br": 0,
 "set": "astc"
 },
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.ucas",
 "size": 30754960,
-"sha1": "06664eff14ea59475219b08fd293ac72912b68ae",
+"sha1": "2788109f711599b70c5b24a54ebfb21c907badce",
 "br": 0,
 "set": "astc"
 },
 {
 "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.utoc",
 "size": 116600,
-"sha1": "bd26d46dc7e5ce4063dcce6bce92725d4aa42f67",
+"sha1": "4fc2180ad4b6e59bd6396dbc982d3c0baade9f2f",
 "br": 0,
 "set": "astc"
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.pak",
 "size": 16766651,
-"sha1": "c44ce22c17a9ecbb15060c8b80615e86b787dd58",
+"sha1": "78731867d1686bd08b8a45ea59a390986841bc61",
 "br": 0,
 "set": "bc"
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.ucas",
 "size": 35780208,
-"sha1": "479c2959148a0c71b984b07f3f3f442f5fece7c8",
+"sha1": "0d27fc15bf231d93c6fc25076597070c177207d2",
 "br": 0,
 "set": "bc"
 },
 {
 "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.utoc",
 "size": 119060,
-"sha1": "89c11af466ba44901f2d922d607fd0ce22905d3f",
+"sha1": "addea5315dc218334a491bfd2aba5e6351b36fb1",
 "br": 0,
 "set": "bc"
 },
