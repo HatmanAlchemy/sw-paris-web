@@ -50,3 +50,25 @@
   console.log('PAGE DEBUG overlay on');
   window.ueDebug = { panel, render };
 })();
+
+;(() => {
+  const keep = window.ueShaderErrors = [];
+  const grab = (args) => { try { for (const a of args) { const t = typeof a === 'string' ? a : (a && a.message) || ''; if (/pipeline failed|Failed to compile/i.test(t) && keep.length < 40 && !keep.includes(t)) keep.push(t); } } catch (e) {} };
+  for (const k of ['log', 'warn', 'error', 'info']) { const o = console[k]; console[k] = function (...a) { grab(a); return o.apply(this, a); }; }
+  if (typeof window.rememberLine === 'function') { const r = window.rememberLine; window.rememberLine = function (t) { grab([t]); return r.apply(this, arguments); }; }
+  const summary = () => keep.map((t) => {
+    const lines = t.split(/\r?\n/); const out = [lines[0].slice(0, 300)];
+    lines.forEach((l, i) => { if (/(^|[^a-z])(error|warning)[: ]/i.test(l) && i > 0) out.push(...lines.slice(Math.max(1, i - 2), i + 3).map((x) => '  ' + x)); });
+    if (out.length === 1) out.push('  (no error lines found; last part:)', '  ' + t.slice(-1500));
+    return out.join('\n');
+  }).join('\n\n') || 'no shader errors caught yet';
+  const b = document.createElement('button');
+  b.textContent = 'Copy shader errors';
+  b.style.cssText = 'position:fixed;right:8px;top:8px;z-index:10;font:14px system-ui;padding:8px 12px;border-radius:6px;border:0;background:#2a6;color:#fff';
+  b.onclick = async () => {
+    const text = summary();
+    try { await navigator.clipboard.writeText(text); b.textContent = 'Copied ' + keep.length + ' - paste it to Claude'; }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;inset:10% 5%;z-index:11;width:90%;height:70%'; document.body.appendChild(ta); ta.focus(); ta.select(); b.textContent = 'Select all + copy the box'; }
+  };
+  document.body.appendChild(b);
+})();
