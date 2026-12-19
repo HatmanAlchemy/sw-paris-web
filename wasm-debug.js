@@ -57,9 +57,16 @@
   for (const k of ['log', 'warn', 'error', 'info']) { const o = console[k]; console[k] = function (...a) { grab(a); return o.apply(this, a); }; }
   if (typeof window.rememberLine === 'function') { const r = window.rememberLine; window.rememberLine = function (t) { grab([t]); return r.apply(this, arguments); }; }
   const summary = () => keep.map((t) => {
-    const lines = t.split(/\r?\n/); const out = [lines[0].slice(0, 300)];
-    lines.forEach((l, i) => { if (/(^|[^a-z])(error|warning)[: ]/i.test(l) && i > 0) out.push(...lines.slice(Math.max(1, i - 2), i + 3).map((x) => '  ' + x)); });
-    if (out.length === 1) out.push('  (no error lines found; last part:)', '  ' + t.slice(-1500));
+    const out = [t.slice(0, 200) + ' ...  [' + t.length + ' chars]'];
+    const re = /program_source:\d+:\d+: (?:fatal )?error:|(?:^|[^-\w])error:|unsupported|exceed|too many|limit/gi;
+    let m, n = 0, lastEnd = -1;
+    re.lastIndex = Math.max(0, t.indexOf('program_source:'));
+    while ((m = re.exec(t)) && n < 12) {
+      if (m.index < lastEnd) continue;
+      const a = Math.max(0, m.index - 250), b = Math.min(t.length, m.index + 600);
+      out.push('  >> ' + t.slice(a, b)); lastEnd = b; n++;
+    }
+    if (n === 0) out.push('  (no error text found) first 1500 after the source:', '  ' + t.slice(Math.max(0, t.indexOf('program_source') - 200), t.indexOf('program_source') + 1300));
     return out.join('\n');
   }).join('\n\n') || 'no shader errors caught yet';
   const b = document.createElement('button');
