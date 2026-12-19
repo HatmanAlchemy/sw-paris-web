@@ -1,0 +1,17 @@
+[
+  {"path": "/Engine/Config/StagedBuild_Wasm_Test.ini", "url": "Engine/Config/StagedBuild_Wasm_Test.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471"},
+  {"path": "/Engine/Content/Renderer/TessellationTable.bin", "url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72"},
+  {"path": "/Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 866220, "sha1": "c2d08c99f249e940efe25252a3b91085813cec6e", "tier": "deferred"},
+  {"path": "/Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.pak", "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.pak", "size": 16766651, "sha1": "bd4e8e465b1c909bde1aa80428fd6b8be2d47e29", "set": "astc"},
+  {"path": "/Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.ucas", "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.ucas", "size": 30754960, "sha1": "06664eff14ea59475219b08fd293ac72912b68ae", "set": "astc"},
+  {"path": "/Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.utoc", "url": "Wasm_Test/Content/Paks/ASTC/Wasm_Test-Wasm_ASTC.utoc", "size": 116600, "sha1": "bd26d46dc7e5ce4063dcce6bce92725d4aa42f67", "set": "astc"},
+  {"path": "/Wasm_Test/Content/Paks/Wasm_Test-Wasm.pak", "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.pak", "size": 16766651, "sha1": "c44ce22c17a9ecbb15060c8b80615e86b787dd58", "set": "bc"},
+  {"path": "/Wasm_Test/Content/Paks/Wasm_Test-Wasm.ucas", "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.ucas", "size": 35780208, "sha1": "479c2959148a0c71b984b07f3f3f442f5fece7c8", "set": "bc"},
+  {"path": "/Wasm_Test/Content/Paks/Wasm_Test-Wasm.utoc", "url": "Wasm_Test/Content/Paks/Wasm_Test-Wasm.utoc", "size": 119060, "sha1": "89c11af466ba44901f2d922d607fd0ce22905d3f", "set": "bc"},
+  {"path": "/Wasm_Test/Content/Paks/global.ucas", "url": "Wasm_Test/Content/Paks/global.ucas", "size": 16, "sha1": "e129f27c5103bc5cc44bcdf0a15e160d445066ff"},
+  {"path": "/Wasm_Test/Content/Paks/global.utoc", "url": "Wasm_Test/Content/Paks/global.utoc", "size": 206, "sha1": "feefe947075479c18ecefc4229e5e36a5e043313"},
+  {"path": "/Wasm_Test/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "Wasm_Test/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5758595, "sha1": "6ee6f683ee034946f568d75222187da9d1447e72", "tier": "deferred"},
+  {"path": "/Wasm_Test/Content/ShaderArchive-Wasm_Test-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "url": "Wasm_Test/Content/ShaderArchive-Wasm_Test-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 3823558, "sha1": "7f474bc09089ed04c960c62fad889a34850849b0", "tier": "deferred"},
+  {"path": "/Wasm_Test/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "Wasm_Test/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 23672, "sha1": "9fd59b569f4ff44b3838a5db37018ea3a07b741d", "tier": "deferred"},
+  {"path": "/Wasm_Test/Content/ShaderTypeInfo-Wasm_Test-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "url": "Wasm_Test/Content/ShaderTypeInfo-Wasm_Test-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 11476, "sha1": "041f02e0d714c3a6be1fa6d53721c5811dfb6fca", "tier": "deferred"}
+]
