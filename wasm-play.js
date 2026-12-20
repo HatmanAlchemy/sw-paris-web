@@ -181,8 +181,69 @@ function nativeBuildLink() {
   try { origin = new URL(href).origin; } catch (e) { /* checked above */ }
   console.log('PAGE NATIVE_BUILD link ' + origin);
 }
+// 20 Dec 2026 - GPU probe (diagnostic, Paris iPad crash). Prints PAGE GPU_PROBE lines; changes nothing else. Remove when done.
+// 1) the text of a rejected popErrorScope, and the device's first uncaptured errors (the RHI prints neither in full)
+// 2) on a WebGPU stop: is the game's device lost, can it still make and write a buffer, and can a brand-new device?
+const gpuProbe = (() => {
+  const log = (s) => console.log('PAGE GPU_PROBE ' + s);
+  const text = (e) => { try { return (e && e.name ? e.name + ': ' : '') + String(e && e.message !== undefined ? e.message : e).slice(0, 400); } catch (x) { return '(unprintable)'; } };
+  const within = (p, ms) => Promise.race([p.then((v) => ({ v }), (e) => ({ e })), new Promise((r) => setTimeout(() => r({ timeout: true }), ms))]);
+  let rejects = 0, uncaptured = 0, ran = false;
+  const watched = new WeakSet();
+  const watch = (device) => {
+    if (!device || watched.has(device)) return;
+    watched.add(device);
+    try {
+      device.addEventListener('uncapturederror', (ev) => { if (++uncaptured <= 5) log('uncaptured ' + (ev.error && ev.error.constructor ? ev.error.constructor.name : '?') + ': ' + text(ev.error)); });
+      device.lost.then((i) => log('device.lost resolved at ' + (performance.now() / 1000).toFixed(3) + ' s: ' + i.reason + ': ' + i.message));
+    } catch (e) { log('watch failed: ' + text(e)); }
+  };
+  if (typeof GPUDevice === 'function' && GPUDevice.prototype.popErrorScope) {
+    const pop = GPUDevice.prototype.popErrorScope;
+    GPUDevice.prototype.popErrorScope = function () {
+      watch(this);
+      return pop.call(this).then((err) => {
+        if (err && !(err instanceof GPUValidationError) && ++rejects <= 5) log('popErrorScope gave ' + err.constructor.name + ': ' + text(err));
+        return err;
+      }, (e) => { if (++rejects <= 5) log('popErrorScope rejected: ' + text(e)); throw e; });
+    };
+  }
+  async function bufferTest(device, label) {
+    try {
+      const b = device.createBuffer({ size: 16, usage: GPUBufferUsage.COPY_DST });
+      device.queue.writeBuffer(b, 0, new Uint8Array(16));
+      const done = await within(device.queue.onSubmittedWorkDone(), 4000);
+      log(label + ' buffer: made and written; queue ' + (done.timeout ? 'did NOT finish within 4 s' : done.e ? 'failed: ' + text(done.e) : 'finished'));
+    } catch (e) { log(label + ' buffer: ' + text(e)); }
+  }
+  async function run(message) {
+    if (ran || !/WebGPU/.test(String(message))) return;
+    ran = true;
+    log('start (stop at ' + (performance.now() / 1000).toFixed(3) + ' s)');
+    const game = window.Module && window.Module.preinitializedWebGPUDevice;
+    if (!game) log('game device: not found on Module');
+    else {
+      watch(game);
+      await bufferTest(game, 'game device');
+      const lost = await within(game.lost, 4000);
+      log('game device lost? ' + (lost.timeout ? 'no, not within 4 s' : lost.v ? 'yes: ' + lost.v.reason + ': ' + lost.v.message : text(lost.e)));
+    }
+    try {
+      const adapter = await navigator.gpu.requestAdapter();
+      if (!adapter) { log('new adapter: null (the browser gives no GPU now)'); return; }
+      const device = await adapter.requestDevice();
+      watch(device);
+      await bufferTest(device, 'new device');
+      device.destroy();
+    } catch (e) { log('new adapter/device: ' + text(e)); }
+    log('end');
+  }
+  return { run };
+})();
+
 function fail(message, stop) {
   if (failed || recovering) return;
+  try { gpuProbe.run(message); } catch (e) { /* the probe never blocks the stop */ }
   // a page opened from disk is a setup stop whatever its text holds (a project named OOM puts "OOM" in the launcher name); a
   // stop the page names (this browser, GPU, device or site) keeps its card whatever the browser's text in it says (a refused
   // WebGPU adapter's "out of memory" is the GPU's, not the game's memory)
